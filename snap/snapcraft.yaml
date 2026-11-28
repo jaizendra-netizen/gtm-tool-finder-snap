@@ -1,0 +1,32 @@
+name: gtm-tool-finder
+base: core22
+version: '1.0.0'
+summary: Search the OneGTMLab GTM tool directory from the command line
+description: |
+  gtm-tool-finder is a small command-line client for the free, read-only GTM Tool Finder API.
+  It searches the public OneGTMLab GTM tool directory: API reviews of sales and marketing tools,
+  head-to-head comparisons and plain-English glossary terms. No API key and no sign-up.
+  Usage: gtm-tool-finder apollo | gtm-tool-finder --kind comparison clay | gtm-tool-finder --categories
+license: MIT
+icon: snap/gui/icon.png
+grade: stable
+confinement: strict
+architectures:
+  - build-on: [amd64]
+    build-for: [all]
+website: https://www.onegtmlab.dev/tool-directory
+source-code: https://github.com/jaizendra-netizen/gtm-tool-finder-snap
+issues: https://github.com/jaizendra-netizen/gtm-tool-finder-snap/issues
+contact: https://www.onegtmlab.dev/tool-directory
+apps:
+  gtm-tool-finder:
+    command: bin/gtm-tool-finder
+    plugs: [network]
+parts:
+  cli:
+    plugin: dump
+    source: .
+    organize:
+      bin/gtm-tool-finder: bin/gtm-tool-finder
+    stage:
+      - bin/gtm-tool-finder
